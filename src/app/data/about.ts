@@ -51,7 +51,7 @@ export const aboutItems: AboutItem[] = [
     icon: 'calendar',
   },
   {
-    value: '11+',
+    value: '12+',
     label: 'Research Papers',
     icon: 'bookOpen',
   },
