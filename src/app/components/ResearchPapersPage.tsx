@@ -78,7 +78,7 @@ export function ResearchPapersPage({ onBack }: ResearchPapersPageProps) {
                             {paper.title}
                           </h3>
                           <p className="text-xs text-faint font-mono mt-1">
-                            {paper.publisher} · {paper.year}
+                            {[paper.publisher, paper.year].filter(Boolean).join(' · ')}
                           </p>
                         </div>
                       </div>
@@ -112,7 +112,7 @@ export function ResearchPapersPage({ onBack }: ResearchPapersPageProps) {
                         {selectedPaper.type}
                       </span>
                       <span className="text-faint font-mono text-xs">
-                        {selectedPaper.publisher} · {selectedPaper.year}
+                        {[selectedPaper.publisher, selectedPaper.year].filter(Boolean).join(' · ')}
                       </span>
                     </div>
                   </div>
@@ -120,7 +120,7 @@ export function ResearchPapersPage({ onBack }: ResearchPapersPageProps) {
               </div>
 
               <div className="p-6 sm:p-8">
-                <Block title="Authors">
+                <Block title={selectedPaper.authorsIncomplete ? 'Known authors' : 'Authors'}>
                   <div className="flex flex-wrap gap-2 text-muted">
                     {selectedPaper.authors.map((author, i) => (
                       <span key={i} className="flex items-center">
@@ -142,7 +142,7 @@ export function ResearchPapersPage({ onBack }: ResearchPapersPageProps) {
                   </div>
                 </Block>
 
-                <Block title="Abstract">
+                <Block title={selectedPaper.link ? 'Abstract' : 'Overview'}>
                   <p className="text-muted leading-relaxed">{selectedPaper.description}</p>
                 </Block>
 
@@ -177,28 +177,32 @@ export function ResearchPapersPage({ onBack }: ResearchPapersPageProps) {
                   </Block>
                 )}
 
-                <div className="flex flex-wrap gap-3 pt-4 border-t border-line">
-                  <a
-                    href={selectedPaper.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center px-5 py-2.5 rounded-lg bg-brand-strong text-white hover:bg-brand-deep transition-colors text-sm font-medium"
-                  >
-                    <ExternalLink size={15} className="mr-2" />
-                    View Full Paper
-                  </a>
-                  {selectedPaper.doiLink && (
-                    <a
-                      href={selectedPaper.doiLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center px-5 py-2.5 rounded-lg border border-brand-bright/50 text-brand-bright hover:bg-brand-soft transition-colors text-sm font-medium"
-                    >
-                      <ExternalLink size={15} className="mr-2" />
-                      View DOI
-                    </a>
-                  )}
-                </div>
+                {(selectedPaper.link || selectedPaper.doiLink) && (
+                  <div className="flex flex-wrap gap-3 pt-4 border-t border-line">
+                    {selectedPaper.link && (
+                      <a
+                        href={selectedPaper.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center px-5 py-2.5 rounded-lg bg-brand-strong text-white hover:bg-brand-deep transition-colors text-sm font-medium"
+                      >
+                        <ExternalLink size={15} className="mr-2" />
+                        View Full Paper
+                      </a>
+                    )}
+                    {selectedPaper.doiLink && (
+                      <a
+                        href={selectedPaper.doiLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center px-5 py-2.5 rounded-lg border border-brand-bright/50 text-brand-bright hover:bg-brand-soft transition-colors text-sm font-medium"
+                      >
+                        <ExternalLink size={15} className="mr-2" />
+                        View DOI
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </motion.div>
           </div>

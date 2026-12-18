@@ -155,13 +155,15 @@ export function Publications({ onViewAllPapers, onViewPaper }: PublicationsProps
                     <div>
                       <h4 className="font-medium text-content leading-snug line-clamp-2 mb-1">{paper.title}</h4>
                       <p className="text-xs text-faint font-mono">
-                        {paper.publisher} · {paper.year}
+                        {[paper.publisher, paper.year].filter(Boolean).join(' · ')}
                       </p>
                     </div>
                   </div>
 
                   <div className="text-xs text-muted mb-3">
-                    <span className="text-content font-medium">Authored by:</span>{' '}
+                    <span className="text-content font-medium">
+                      {paper.authorsIncomplete ? 'Known author:' : 'Authored by:'}
+                    </span>{' '}
                     {paper.authors.map((author, i) => (
                       <span key={i}>
                         {author.profileUrl ? (
@@ -188,7 +190,7 @@ export function Publications({ onViewAllPapers, onViewPaper }: PublicationsProps
                     className="inline-flex items-center text-brand-bright hover:underline text-sm font-medium self-start"
                   >
                     <ExternalLink size={14} className="mr-1.5" />
-                    Read Full Paper
+                    {paper.link ? 'Read Full Paper' : 'View Details'}
                   </button>
                 </motion.div>
               ))}

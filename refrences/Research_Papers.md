@@ -1,12 +1,13 @@
 # Research Papers
 
-Publications by Nishanth Kumar Pathi.
+Research papers listed on the portfolio.
 
-**Ordering convention:** entries are listed **oldest → newest** (#1 is the
-earliest paper). To add a new paper in the future, simply **append it at the
+**Ordering convention:** dated entries are listed **oldest → newest** (#1 is
+the earliest paper). To add a new paper in the future, simply **append it at the
 end** with the next number — existing entries never need to be renumbered.
 The website displays papers newest-first automatically (sorted by date), so
-this storage order does not affect how they appear on the site.
+this storage order does not affect how they appear on the site. Undated papers
+appear after dated papers.
 
 Fields with no available information are marked **N/A**.
 
@@ -221,9 +222,37 @@ Fields with no available information are marked **N/A**.
 
 ---
 
+## 12. Implementing Zero Trust Network Security in Kubernetes Clusters
+
+- **Published In:** 2026 International Conference on Next-Gen Intelligent Computing and Applications (ICONICA)
+- **Type:** Conference Paper
+- **Publisher:** IEEE
+- **URL:** https://ieeexplore.ieee.org/document/11736768
+- **DOI:** https://doi.org/10.1109/ICONICA70605.2026.11736768
+- **Added:** 2026-08 (day N/A)
+- **Pages:** 1–5
+- **Contributors:**
+  - Kudaka V V Vijayakumar (Author)
+  - Nishanth Kumar Pathi (Author)
+  - Shinu Abhi (Author)
+
+---
+
+## 13. A Hybrid Machine Learning and Rule-Based Framework for Role Conflict Detection in Enterprise IAM
+
+- **Published In:** N/A
+- **Type:** Research Paper
+- **Publisher:** N/A
+- **URL:** N/A
+- **DOI:** N/A
+- **Added:** N/A
+- **Known author:** Pawan Kumar K Y
+
+---
+
 <!--
 TEMPLATE — copy this block to add a new paper. Append it at the END with the
-next number (e.g. ## 12). Use N/A for anything unknown.
+next number (e.g. ## 14). Use N/A for anything unknown.
 
 ## N. <Title>
 

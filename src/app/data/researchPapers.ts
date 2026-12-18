@@ -8,29 +8,30 @@ export interface ResearchPaper {
   slug: string;
   title: string;
   type: string;
-  publisher: string;
+  publisher?: string;
   description: string;
-  link: string;
+  link?: string;
   doiLink?: string;
-  year: string;
+  year?: string;
   /**
    * ISO date (YYYY-MM-DD) used only for sorting. When the exact day is
    * unknown, the 1st of the month is used as an approximation.
    */
-  sortDate: string;
+  sortDate?: string;
   fullContent?: string;
   certificates?: string[];
   images?: string[];
   authors: Author[];
+  authorsIncomplete?: boolean;
 }
 
 /**
- * Source list, ordered OLDEST -> NEWEST.
+ * Source list, ordered OLDEST -> NEWEST for papers with known dates.
  *
  * Add new papers by APPENDING to the END of this array — existing entries
  * never need to be reordered or renumbered. The exported `researchPapers`
  * below is automatically sorted newest-first for display, so storage order
- * is independent of how the site renders them.
+ * is independent of how the site renders them. Undated papers appear last.
  */
 const researchPapersOldestFirst: Omit<ResearchPaper, 'slug'>[] = [
   {
@@ -277,6 +278,33 @@ const researchPapersOldestFirst: Omit<ResearchPaper, 'slug'>[] = [
       },
     ],
   },
+  {
+    title: 'Implementing Zero Trust Network Security in Kubernetes Clusters',
+    type: 'Conference Paper',
+    publisher: 'IEEE',
+    description:
+      'This paper explores implementing zero trust network security in Kubernetes clusters, using Cilium, Kyverno, KubeArmor, and Hubble.',
+    link: 'https://ieeexplore.ieee.org/document/11736768',
+    doiLink: 'https://doi.org/10.1109/ICONICA70605.2026.11736768',
+    year: '2026',
+    sortDate: '2026-08-01',
+    authors: [
+      { name: 'Kudaka V V Vijayakumar' },
+      { name: 'Nishanth Kumar Pathi', profileUrl: 'https://nishanthkp.com' },
+      {
+        name: 'Shinu Abhi',
+        profileUrl: 'https://www.linkedin.com/in/shinu-abhi-phd-711a339/',
+      },
+    ],
+  },
+  {
+    title: 'A Hybrid Machine Learning and Rule-Based Framework for Role Conflict Detection in Enterprise IAM',
+    type: 'Research Paper',
+    description:
+      'A hybrid machine learning and rule-based framework for detecting role conflicts in enterprise identity and access management.',
+    authors: [{ name: 'Pawan Kumar K Y' }],
+    authorsIncomplete: true,
+  },
 ];
 
 /** Convert a paper title into a stable, URL-safe slug for deep-linking. */
@@ -289,11 +317,11 @@ function slugify(title: string): string {
 
 /**
  * Display list — newest first. Derived by sorting the source array by
- * `sortDate` descending (so the UI order never depends on how the source
- * array is maintained) and attaching a generated `slug` to each paper.
+ * `sortDate` descending, with undated papers last, and attaching a generated
+ * `slug` to each paper.
  */
 export const researchPapers: ResearchPaper[] = [...researchPapersOldestFirst]
-  .sort((a, b) => b.sortDate.localeCompare(a.sortDate))
+  .sort((a, b) => (b.sortDate ?? '').localeCompare(a.sortDate ?? ''))
   .map((paper) => ({ ...paper, slug: slugify(paper.title) }));
 
 /** Find a paper by its slug, or return undefined if none matches. */
