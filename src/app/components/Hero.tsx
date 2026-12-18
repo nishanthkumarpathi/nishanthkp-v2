@@ -48,7 +48,7 @@ export function Hero() {
             animate="visible"
           >
             <motion.span variants={item} className="kicker block mb-5">
-              Cyber &amp; Cloud Security Leadership
+              Cyber &amp; Cloud Security Leader
             </motion.span>
 
             <motion.h1
