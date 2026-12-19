@@ -234,7 +234,7 @@ Fields with no available information are marked **N/A**.
 - **Contributors:**
   - Kudaka V V Vijayakumar (Author)
   - Nishanth Kumar Pathi (Author)
-  - Shinu Abhi (Author)
+  - Rashmi Agarwal (Author)
 
 ---
 

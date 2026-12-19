@@ -291,10 +291,7 @@ const researchPapersOldestFirst: Omit<ResearchPaper, 'slug'>[] = [
     authors: [
       { name: 'Kudaka V V Vijayakumar' },
       { name: 'Nishanth Kumar Pathi', profileUrl: 'https://nishanthkp.com' },
-      {
-        name: 'Shinu Abhi',
-        profileUrl: 'https://www.linkedin.com/in/shinu-abhi-phd-711a339/',
-      },
+      { name: 'Rashmi Agarwal' },
     ],
   },
   {
